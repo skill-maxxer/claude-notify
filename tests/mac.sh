@@ -55,9 +55,12 @@ check "no popup slots left behind" "$(ls "$app/state" | grep -c '^slot-')" 0
 
 # ---- commands. Sound is only reported, because test machines may have no audio output.
 check "status works" "$(osascript -l JavaScript "$app/notify.js" --status | head -1)" "Sound        off"
-osascript -l JavaScript "$app/notify.js" --sound on
+# Long enough that both popups are still up when the screenshot is taken
+echo '{"soundEnabled":false,"needsInput":{"popupSeconds":9},"finished":{"popupSeconds":5}}' > "$app/config.json"
+check "sound can be turned on" "$(osascript -l JavaScript "$app/notify.js" --sound on)" "sound is on"
 osascript -l JavaScript "$app/notify.js" --test & sleep 5; screencapture -x "$shots/both.png" || true; wait
 echo "log after --test:"; cat "$app/notify.log"
+if [ "$shots" != "$work" ]; then cp "$app/notify.log" "$shots/"; fi   # uninstalling deletes it
 
 # ---- uninstall
 echo x > "$app/sounds/mine.wav"
@@ -67,7 +70,6 @@ check "only your own sounds are kept" "$(cd "$app" && find . -type f)" "./sounds
 echo '{ broken' > "$set"
 bash "$repo/install.sh" --no-app > /dev/null 2>&1; check "broken settings are refused" "$?-$(cat "$set")" "1-{ broken"
 
-if [ "$shots" != "$work" ]; then cp "$app/notify.log" "$shots/" 2>/dev/null || true; fi
 rm -rf "$work"
 echo "$failed failed"
 [ "$failed" -eq 0 ]

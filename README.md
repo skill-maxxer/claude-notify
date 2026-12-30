@@ -2,7 +2,13 @@
 
 Hear a sound and see a small popup when [Claude Code](https://code.claude.com) is waiting for you. It is useful when you run several sessions at once, or when your laptop is on mute.
 
-![Two popups: one session needs you, another is finished](docs/popups.png)
+**Windows**
+
+![Two popups on Windows: one session needs you, another is finished](docs/popups.png)
+
+**Mac**
+
+![A popup on a Mac, above the Dock: a session needs you](docs/popup-mac.png)
 
 - **Two kinds of alert:** Claude needs you (a permission prompt, a question or a plan to approve), and Claude is finished.
 - **Every project, one setup:** it covers the terminal, the VS Code extension and the Code tab in the Claude desktop app.
