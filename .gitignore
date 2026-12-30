@@ -1,0 +1,7 @@
+# Personal files that live next to the scripts once installed
+config.json
+config.json.bad
+notify.log
+state/
+sounds/
+.DS_Store
