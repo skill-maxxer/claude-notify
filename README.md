@@ -42,7 +42,11 @@ The installer copies the scripts to `~/.claude/claude-notify`, backs up your Cla
 
 Open **Claude Alerts** from the Start menu on Windows, or from your Applications folder on a Mac. Changes apply from the next alert. You do not need to keep it open.
 
-![The settings window on Windows](docs/settings.png)
+![The settings window on Windows in its dark theme](docs/settings.png)
+
+The window has a light and a dark theme. Pick one at the top, or leave it on Auto to follow Windows.
+
+![The same window in its light theme](docs/settings-light.png)
 
 On a Mac the same settings appear as a list.
 

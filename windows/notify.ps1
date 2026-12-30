@@ -54,6 +54,7 @@ function New-DefaultConfig {
             enabled = $true; sound = 'C:\Windows\Media\chimes.wav'
             volume = 50; repeat = 1; accentColor = '#3FA66B'; popupSeconds = 5
         }
+        settingsTheme = 'auto'   # how the settings window looks
         popup        = [ordered]@{
             style = 'custom'; animation = 'slide'; animationMs = 250; position = 'bottom-right'
             size = 'medium'; theme = 'auto'; opacity = 95
@@ -69,6 +70,7 @@ $script:Rules = @{
     position  = 'top-left', 'top-right', 'bottom-left', 'bottom-right', 'top-center'
     size      = 'small', 'medium', 'large'
     theme     = 'auto', 'light', 'dark'
+    settingsTheme = 'auto', 'light', 'dark'
 }
 
 function Test-ConfigValue([string]$Name, $Value, $Default) {
